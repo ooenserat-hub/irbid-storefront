@@ -1,207 +1,290 @@
-    &lt;/style&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;إربد ستور فرونت - Irbid Storefront&lt;/title&gt;
+&lt;meta name="description" content="متجر إربد الإلكتروني - مضخات ماء، لاصقات، أدوات، دهانات وألوان"&gt;
+&lt;meta name="keywords" content="إربد, مضخات, لاصقات, أدوات, دهانات, مستلزمات بناء"&gt;
+&lt;style&gt;
+:root {
+--black: #1a1a1a;
+--dark: #2d2d2d;
+--gold: #d4a017;
+--gold-light: #f5d76e;
+--gold-dark: #b8860b;
+--white: #f9f9f9;
+--gray: #888;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+background: var(--black);
+color: var(--white);
+line-height: 1.7;
+}
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-light); }
+.hdr {
+position: sticky;
+top: 0;
+z-index: 1000;
+background: var(--dark);
+border-bottom: 2px solid var(--gold);
+padding: 0 2rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+height: 60px;
+}
+.hdr-in { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1400px; margin: 0 auto; }
+.brand { font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+.brand span { color: var(--white); }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links li a { color: var(--white); font-weight: 500; transition: color 0.3s; }
+.nav-links li a:hover { color: var(--gold); }
+.search-box { display: flex; gap: 0.5rem; }
+.search-box input {
+padding: 0.5rem 1rem;
+border: 1px solid var(--gold-dark);
+background: var(--black);
+color: var(--white);
+border-radius: 4px;
+width: 250px;
+}
+.search-box input::placeholder { color: var(--gray); }
+.search-box button {
+padding: 0.5rem 1rem;
+background: var(--gold);
+color: var(--black);
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-weight: 600;
+}
+.search-box button:hover { background: var(--gold-light); }
+@media (max-width: 768px) {
+.hdr { padding: 0 1rem; }
+.search-box input { width: 150px; }
+.nav-links { display: none; }
+}
+.hero {
+background: linear-gradient(135deg, var(--dark) 0%, var(--black) 100%);
+border-bottom: 3px solid var(--gold);
+padding: 4rem 2rem;
+text-align: center;
+}
+.hero h1 { font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; color: var(--gray); max-width: 600px; margin: 0 auto; }
+.filters-section { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; }
+.filters-section h2 { color: var(--gold); margin-bottom: 1rem; font-size: 1.5rem; }
+.category-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+.cat-btn {
+padding: 0.6rem 1.5rem;
+background: transparent;
+color: var(--gold);
+border: 2px solid var(--gold-dark);
+border-radius: 25px;
+cursor: pointer;
+font-size: 1rem;
+transition: all 0.3s;
+}
+.cat-btn:hover, .cat-btn.active {
+background: var(--gold);
+color: var(--black);
+}
+.catalog-section { max-width: 1400px; margin: 0 auto; padding: 0 2rem 4rem; }
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 1.5rem;
+}
+.product-card {
+background: var(--dark);
+border: 1px solid var(--gold-dark);
+border-radius: 8px;
+overflow: hidden;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 25px rgba(212, 160, 23, 0.2);
+}
+.card-img {
+width: 100%;
+height: 180px;
+background: linear-gradient(135deg, #333 0%, #444 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 3rem;
+color: var(--gold);
+}
+.card-body { padding: 1.25rem; }
+.card-cat { font-size: 0.8rem; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--white); }
+.card-desc { font-size: 0.9rem; color: var(--gray); }
+.footer { background: var(--dark); border-top: 2px solid var(--gold); padding: 2rem; text-align: center; color: var(--gray); }
+.footer a { color: var(--gold); }
+#noResults { text-align: center; color: var(--gray); font-size: 1.2rem; display: none; padding: 3rem; }
+&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;header class="hdr"&gt;
 &lt;div class="hdr-in"&gt;
-&lt;div class="logo"&gt;
-&lt;div class="logo-i"&gt;إ&lt;/div&gt;
-&lt;div class="logo-t"&gt;
-&lt;h1&gt;متجر إربيد&lt;/h1&gt;
-&lt;p&gt;منتجات صناعية وحوامل&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="act"&gt;
-&lt;button class="btn-c" onclick="window.open('https://t.me/ooenserat','_blank')" aria-label="تواصل عبر تيليجرام"&gt;تواصل معنا عبر تيليجرام&lt;/button&gt;
+&lt;div class="brand"&gt;إربد ستور&lt;/div&gt;
+&lt;nav&gt;
+&lt;ul class="nav-links"&gt;
+&lt;li&gt;&lt;a href="#" onclick="showAll()"&gt;الكل&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#" onclick="filterCat('pumps')"&gt;المضخات&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#" onclick="filterCat('adhesives')"&gt;اللاصقات&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#" onclick="filterCat('tools')"&gt;الأدوات&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#" onclick="filterCat('paints')"&gt;الدهانات&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/nav&gt;
+&lt;div class="search-box"&gt;
+&lt;input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="searchProducts()"&gt;
+&lt;button onclick="searchProducts()"&gt;بحث&lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/header&gt;
-
-&lt;section class="ss"&gt;
-&lt;div class="sc"&gt;
-&lt;div class="sb"&gt;
-&lt;span class="sb-i"&gt;🔍&lt;/span&gt;
-&lt;input type="search" id="searchInput" placeholder="ابحث عن منتج أو فئة..." aria-label="البحث عن منتج" onkeyup="filterProducts()"&gt;
-&lt;/div&gt;
-&lt;span class="si" id="productCount"&gt;جارِ التحميل...&lt;/span&gt;
+&lt;section class="hero"&gt;
+&lt;h1&gt;مرحباً بكم في إربد ستور فرونت&lt;/h1&gt;
+&lt;p&gt;وجهتك الأولى للمستلزمات الصناعية والبنائية - جودة عالية وأسعار منافسة&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class="filters-section"&gt;
+&lt;h2&gt;تصفح حسب الفئة&lt;/h2&gt;
+&lt;div class="category-filters"&gt;
+&lt;button class="cat-btn active" onclick="showAll()"&gt;الكل&lt;/button&gt;
+&lt;button class="cat-btn" onclick="filterCat('pumps')"&gt;المضخات وقطع الغيار&lt;/button&gt;
+&lt;button class="cat-btn" onclick="filterCat('adhesives')"&gt;اللاصقات والختم&lt;/button&gt;
+&lt;button class="cat-btn" onclick="filterCat('tools')"&gt;الأدوات اليدوية والكهربائية&lt;/button&gt;
+&lt;button class="cat-btn" onclick="filterCat('paints')"&gt;الدهانات والطلاء&lt;/button&gt;
 &lt;/div&gt;
 &lt;/section&gt;
-
-&lt;nav class="cs" aria-label="تصفية التصنيفات"&gt;
-&lt;div class="cc"&gt;
-&lt;span class="cl"&gt;التصنيفات:&lt;/span&gt;
-&lt;button class="cb a" data-cat="all" onclick="filterByCat('all',this)"&gt;الكل&lt;/button&gt;
-&lt;button class="cb" data-cat="pumps" onclick="filterByCat('pumps',this)"&gt;مضخات ومعدات مياه&lt;/button&gt;
-&lt;button class="cb" data-cat="adhesives" onclick="filterByCat('adhesives',this)"&gt;لاصقات وختم&lt;/button&gt;
-&lt;button class="cb" data-cat="tools" onclick="filterByCat('tools',this)"&gt;أدوات يدوية وكهربائية&lt;/button&gt;
-&lt;button class="cb" data-cat="paints" onclick="filterByCat('paints',this)"&gt;دهانات وطلاء وصيانة&lt;/button&gt;
-&lt;/div&gt;
-&lt;/nav&gt;
-
-&lt;section class="hero" aria-label="بانر ترحيبي"&gt;
-&lt;div class="hc"&gt;
-&lt;h2&gt;مرحباً بكم في متجر إربيد&lt;/h2&gt;
-&lt;p&gt;نقدم أفضل المنتجات الصناعية والمواد الخام. جميع الأسعار والتوافر تُؤكد عند الاستفسار. العُمد: جميع المخزون جديد.&lt;/p&gt;
-&lt;/div&gt;
+&lt;section class="catalog-section"&gt;
+&lt;h2 style="color: var(--gold); margin-bottom: 1.5rem;"&gt;المنتجات&lt;/h2&gt;
+&lt;div class="product-grid" id="productGrid"&gt;&lt;/div&gt;
+&lt;div id="noResults"&gt;لا توجد منتجات مطابقة&lt;/div&gt;
 &lt;/section&gt;
-
-&lt;main class="mc" id="catalog" role="main" aria-label="كتالوج المنتجات"&gt;
-&lt;div class="bn" id="noResults" role="status"&gt;
-&lt;h3&gt;لا توجد نتائج مطابقة&lt;/h3&gt;
-&lt;p&gt;جرّب البحث بكلمات مختلفة أو اختر فئة أخرى&lt;/p&gt;
-&lt;/div&gt;
-&lt;/main&gt;
-
-&lt;footer class="ft" role="contentinfo"&gt;
-&lt;div class="ft-in"&gt;
-&lt;div class="ft-s"&gt;
-&lt;h4&gt;عن متجر إربيد&lt;/h4&gt;
-&lt;p&gt;متجر إربيد هو وجهتكم الأولى للمنتجات الصناعية والمواد الخام. نحرص على تقديم أعلى جودة بأسعار تنافسية. جميع الأسعار والتوافر تُؤكد عند الاستفسار.&lt;/p&gt;
-&lt;/div&gt;
-&lt;div class="ft-s"&gt;
-&lt;h4&gt;التصنيفات&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;مضخات ومعدات مياه&lt;/li&gt;
-&lt;li&gt;لاصقات وختم&lt;/li&gt;
-&lt;li&gt;أدوات يدوية وكهربائية&lt;/li&gt;
-&lt;li&gt;دهانات وطلاء وصيانة&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/div&gt;
-&lt;div class="ft-s"&gt;
-&lt;h4&gt;ملاحظات مهمة&lt;/h4&gt;
-&lt;p&gt;جميع الأسعار والتوافر تُؤكد عند الاستفسار. لا تتضمن هذه الصفحة أسعاراً نهائية أو مواعيد توصيل محددة. للشراء أو الاستفسار، يرجى التواصل عبر تيليجرام.&lt;/p&gt;
-&lt;p style="margin-top:.75rem"&gt;للتواصل:&lt;a href="https://t.me/ooenserat" target="_blank" rel="noopener"&gt;@ooenserat على تيليجرام&lt;/a&gt; — لا يُؤكّد أنه مُتحقّق منه.&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="fb"&gt;© 2026 متجر إربيد — جميع الحقوق محفوظة&lt;/div&gt;
+&lt;footer class="footer"&gt;
+&lt;p&gt;&amp;copy; 2026 إربد ستور فرونت - جميع الحقوق محفوظة&lt;/p&gt;
 &lt;/footer&gt;
-
 &lt;script&gt;
-var PRODUCTS=[
-{id:1,cat:"pumps",name:"مُتحكِّم ضغط ENERPRESS 0.8 بار",desc:"مُتحكِّم ضغط عالي الأداء"},
-{id:2,cat:"pumps",name:"مُتحكِّم ضغط ENERPRESS 1.2 بار",desc:"مُتحكِّم ضغط عالي الأداء"},
-{id:3,cat:"pumps",name:"مُتحكِّم ضغط ENERPRESS 2.2 بار",desc:"مُتحكِّم ضغط عالي الأداء"},
-{id:4,cat:"pumps",name:"منظِّم ضغط FORST",desc:"منظِّم ضغط من علامة FORST المعروفة"},
-{id:5,cat:"pumps",name:"مضخة دوران WITA 55/32",desc:"مضخة دوران للمشاريع الصناعية"},
-{id:6,cat:"pumps",name:"مضخة دوران WITA 35/25",desc:"مضخة دوران للمشاريع الصناعية"},
-{id:7,cat:"pumps",name:"مضخة مياه ABB 1 حصان نحيفة",desc:"مضخة مياه ABB العالمية 1 حصان"},
-{id:8,cat:"pumps",name:"مضخة مياه ABB ½ حصان عريضة",desc:"مضخة مياه ABB العالمية ½ حصان"},
-{id:9,cat:"pumps",name:"مضخة مع منظِّم ½ حصان 128-PLX",desc:"مضخة مع منظِّم ضغط طراز 128-PLX"},
-{id:10,cat:"pumps",name:"مضخة FORST ½ حصان",desc:"مضخة FORST ½ حصان"},
-{id:11,cat:"pumps",name:"مضخة FORST ½ حصان عريضة بالفرشاة",desc:"مضخة FORST ½ حصان عريضة"},
-{id:12,cat:"pumps",name:"مضخة FORST 1 حصان",desc:"مضخة FORST 1 حصان"},
-{id:13,cat:"pumps",name:"مضخة FORST ¾ حصان",desc:"مضخة FORST ¾ حصان"},
-{id:14,cat:"pumps",name:"مضخة FORAS غامرة ½ حصان",desc:"مضخة غامرة من FORAS ½ حصان"},
-{id:15,cat:"pumps",name:"مضخة معزِّز LEO",desc:"مضخة معزِّز ضغط LEO"},
-{id:16,cat:"pumps",name:"مضخة TAIFU Kizer",desc:"مضخة TAIFU Kizer"},
-{id:17,cat:"pumps",name:"مضخة حديقة LEO XKH-909PE",desc:"مضخة حديقة LEO طراز XKH-909PE"},
-{id:18,cat:"pumps",name:"منقي بركة LEO WF-02A",desc:"منقي بركة LEO طراز WF-02A"},
-{id:19,cat:"pumps",name:"مضخة غامرة ⅓ حصان 250-XKS",desc:"مضخة غامرة 250-XKS"},
-{id:20,cat:"pumps",name:"مضخة غامرة ½ حصان 400-XKS",desc:"مضخة غامرة 400-XKS"},
-{id:21,cat:"pumps",name:"مضخة مُبرِّد تبخيري",desc:"مضخة لمُبردات الهواء التبخرية"},
-{id:22,cat:"pumps",name:"مفتاح طفو بكابل 3 متر",desc:"مفتاح طفو لضبط مستوى السوائل"},
-{id:23,cat:"adhesives",name:"صمغ حصان إيطالي 250 غ",desc:"صمغ حصان إيطالي 250 غرام"},
-{id:24,cat:"adhesives",name:"صمغ حصان إيطالي 600 غ",desc:"صمغ حصان إيطالي 600 غرام"},
-{id:25,cat:"adhesives",name:"صمغ حصان إيطالي 2.7 كغ",desc:"صمغ حصان إيطالي 2.7 كغ"},
-{id:26,cat:"adhesives",name:"شريط لاصق تركي 1 بوصة",desc:"شريط لاصق (Masking Tape) 1 بوصة"},
-{id:27,cat:"adhesives",name:"شريط لاصق تركي 2 بوصة",desc:"شريط لاصق (Masking Tape) 2 بوصة"},
-{id:28,cat:"adhesives",name:"سيليكون تركي ألوان مُتعدِّدة",desc:"سيليكون تركي بألوان مُتعدِّدة"},
-{id:29,cat:"adhesives",name:"مُزيل صدأ ROST OFF 300 مل",desc:"مُزيل صدأ ROST OFF سائغ 300 مل"},
-{id:30,cat:"adhesives",name:"لاصق مُركَّز TIXO إيطالي",desc:"لاصق مُركَّز TIXO إيطالي"},
-{id:31,cat:"adhesives",name:"شريط زاوية gypsum",desc:"شريط زاوية ألواح الجص (Sheetrock Corner Tape)"},
-{id:32,cat:"tools",name:"مشبك نجّار 150 سم",desc:"مشبك نجّار (Carpenter Clamp) 150 سم"},
-{id:33,cat:"tools",name:"صناديق منظِّم Polish",desc:"صناديق منظِّم أدوات من Polish"},
-{id:34,cat:"tools",name:"صندوق براغي تركي #1",desc:"صندوق مسامير تركي #1"},
-{id:35,cat:"tools",name:"صندوق براغي تركي #4",desc:"صندوق مسامير تركي #4"},
-{id:36,cat:"tools",name:"سلة مسامير خضراء SATA",desc:"سلة مسامير من SATA"},
-{id:37,cat:"tools",name:"شريط قياس STANLEY 5 م كروم",desc:"شريط قياس STANLEY كروم 5 أمتار"},
-{id:38,cat:"tools",name:"مقص صفيح AMBRO تايوان",desc:"مقص صفيح (Tin Snips) AMBRO تايوان"},
-{id:39,cat:"tools",name:"قالب بلاط BASIC 60 سم إيطالي",desc:"قالب بلاط إيطالي BASIC 60 سم"},
-{id:40,cat:"tools",name:"صنبور أسطواني ثقيل 45",desc:"صنبور أسطواني ثقيل مقاس 45"},
-{id:41,cat:"tools",name:"إزميل",desc:"إزميل نجّار"},
-{id:42,cat:"tools",name:"سكاكين طبخ",desc:"سكاكين (Putty Knives)"},
-{id:43,cat:"tools",name:"أقراص قطع خرسانة Dynamic/Tyrolit",desc:"أقراص قطع خرسانة"},
-{id:44,cat:"tools",name:"مجموعة O-ring 419",desc:"مجموعة حلقات O-ring 419"},
-{id:45,cat:"tools",name:"مجموعة ريش مفك أوروبية 104",desc:"مجموعة ريش مفك أوروبية طراز 104"},
-{id:46,cat:"tools",name:"مجموعة رُكاب BUAM ¼ بوصة 46 قطعة",desc:"مجموعة رُكاب BUAM ¼ بوصة 46 قطعة"},
-{id:47,cat:"tools",name:"مجموعة رُكاب BUAM ½ بوصة 30 قطعة",desc:"مجموعة رُكاب BUAM ½ بوصة 30 قطعة"},
-{id:48,cat:"tools",name:"مجموعات زراعية",desc:"مجموعات أدوات للمشاريع الزراعية"},
-{id:49,cat:"tools",name:"مجموعات مفاتيح",desc:"مجموعات مفاتيح مُتعدِّدة المقاسات"},
-{id:50,cat:"tools",name:"مجموعات حدَّاد/مثقاب",desc:"مجموعات أدوات حدَّاد ومثقاب"},
-{id:51,cat:"paints",name:"بودي UNIGUARD JOINT 25 كغ",desc:"بودي UNIGUARD JOINT PUTTY 25 كغ"},
-{id:52,cat:"paints",name:"بخاخ CRC سيليكون",desc:"بخاخ CRC سيليكون"},
-{id:53,cat:"paints",name:"بخاخ CRC مُركَّز مُتعدِّد",desc:"بخاخ CRC مُركَّز مُتعدِّد الاستخدامات"},
-{id:54,cat:"paints",name:"دهانات RUST-OLEUM بخاخ",desc:"دهانات RUST-OLEUM بخاخ للحماية من الصدأ"},
-{id:55,cat:"paints",name:"مضاد صدأ أسود 1 لتر",desc:"مضاد صدأ أسود 1 لتر"},
-{id:56,cat:"paints",name:"بخاخ حماية أحذية",desc:"بخاخ حماية الأحذية من الماء والأوساخ"},
-{id:57,cat:"paints",name:"دهان زيتي National",desc:"دهان زيتي من علامة National"},
-{id:58,cat:"paints",name:"Hammer Finish",desc:"دهان Hammer Finish تشطيب مطرق"},
-{id:59,cat:"paints",name:"أوراق صنفرة",desc:"أوراق صنفرة بدرجات مُتعدِّدة"}
+const products = [
+{cat:"pumps",title:"مضخة ضغط ENERPRESS 0.8 بار",desc:"وحدة تحكم في الضغط بتصميم مدمج",code:"ENERPRESS-0.8"},
+{cat:"pumps",title:"مضخة ضغط ENERPRESS 1.2 بار",desc:"وحدة تحكم في الضغط بقوة 1.2 بار",code:"ENERPRESS-1.2"},
+{cat:"pumps",title:"مضخة ضغط ENERPRESS 2.2 بار",desc:"وحدة تحكم في الضغط بقوة 2.2 بار",code:"ENERPRESS-2.2"},
+{cat:"pumps",title:"منظم ضغط FORST",desc:"منظم ضغط موثوق للاستخدام الصناعي",code:"FORST-REG"},
+{cat:"pumps",title:"مضخة دوران WITA 55/32 و 35/25",desc:"مضخة دوران للاستخدام المستمر",code:"WITA-55/32"},
+{cat:"pumps",title:"مضخة مياه ABB 1 HP slim",desc:"مضخة مياه نحيفة الأداء",code:"ABB-1HP-SLIM"},
+{cat:"pumps",title:"مضخة مياه ABB 1/2 HP wide",desc:"مضخة مياه عريضة الأداء",code:"ABB-1/2HP-WIDE"},
+{cat:"pumps",title:"مضخة مع منظم 1/2 HP 128-PLX",desc:"مضخة كاملة مع وحدة تنظيم",code:"128-PLX"},
+{cat:"pumps",title:"مضخة FORST 1/2 HP",desc:"مضخة مياه قوية من فورست",code:"FORST-1/2"},
+{cat:"pumps",title:"مضخة FORST 1/2 HP wide brush",desc:"مضخة عريضة بفرشاة",code:"FORST-1/2WB"},
+{cat:"pumps",title:"مضخة FORST 1 HP",desc:"مضخة عالية الأداء",code:"FORST-1HP"},
+{cat:"pumps",title:"مضخة FORST 3/4 HP",desc:"مضخة متعددة الاستخدامات",code:"FORST-3/4"},
+{cat:"pumps",title:"مضخة غاطسة FORAS 1/2 HP",desc:"مضخة غاطسة عالية الجودة",code:"FORAS-1/2"},
+{cat:"pumps",title:"مضخة معزز LEO",desc:"مضخة معزز ضغط مياه",code:"LEO-BOOSTER"},
+{cat:"pumps",title:"TAIFU Kizer",desc:"مضخة تايفو كيزر",code:"TAIFU-KIZER"},
+{cat:"pumps",title:"مضخة حديقة LEO XKH-909PE",desc:"مضخة ري وحديقة",code:"LEO-XKH-909PE"},
+{cat:"pumps",title:"م فلتر بركة LEO WF-02A",desc:"فلتر مائي للبرك",code:"LEO-WF-02A"},
+{cat:"pumps",title:"مضخة غاطسة 1/3 HP 250-XKS",desc:"مضخة غاطسة صغيرة",code:"250-XKS"},
+{cat:"pumps",title:"مضخة غاطسة 1/2 HP 400-XKS",desc:"مضخة غاطسة متوسطة",code:"400-XKS"},
+{cat:"pumps",title:"مضخة مبرد تبخير",desc:"مضخة خاصة بالمبردات التبخيرية",code:"EVAP-PUMP"},
+{cat:"pumps",title:"مفتاح طفلي بكابل 3 متر",desc:"مفتاح تحكم بالطفو مع كابل",code:"FLOAT-3M"},
+{cat:"adhesives",title:"صمغ خيول إيطالي 250 جم",desc:"صمغ تقليدي عالي الجودة",code:"IT-HG-250"},
+{cat:"adhesives",title:"صمغ خيول إيطالي 600 جم",desc:"صمغ خيول إيطالي عبوة كبيرة",code:"IT-HG-600"},
+{cat:"adhesives",title:"صمغ خيول إيطالي 2.7 كجم",desc:"صمغ خيول إيطالي عبوة صناعية",code:"IT-HG-2.7"},
+{cat:"adhesives",title:"شريط قناع تركي 1 بوصة",desc:"شريط قناع للحرف والطلاء",code:"TR-MASK-1"},
+{cat:"adhesives",title:"شريط قناع تركي 2 بوصة",desc:"شريط قناع واسع",code:"TR-MASK-2"},
+{cat:"adhesives",title:"سيليكون تركي ألوان متنوعة",desc:"سيليكون متعدد الألوان",code:"TR-SILICON"},
+{cat:"adhesives",title:"منزّع صدأ ROST OFF 300 مل",desc:"منزّع صدأ فعال",code:"ROST-OFF-300"},
+{cat:"adhesives",title:"لاصق مركز TIXO إيطالي",desc:"لاصق مركز عالي القوة",code:"TIXO-IT"},
+{cat:"adhesives",title:"شريط زاوية شيتروك",desc:"شريط لتقوية الزوايا",code:"SH-CORNER"},
+{cat:"tools",title:"مشبك نجار 150 سم",desc:"مشبك طويل للنجارة",code:"CLAMP-150"},
+{cat:"tools",title:"صناديق تنظيم Polish",desc:"صناديق تنظيم أدوات",code:"POLISH-ORG"},
+{cat:"tools",title:"صناديق براغي تركية #1",desc:"صندوق براغي صغير",code:"TR-BOX-1"},
+{cat:"tools",title:"صناديق براغي تركية #4",desc:"صندوق براغي كبير",code:"TR-BOX-4"},
+{cat:"tools",title:"سلة مسامير SATA خضراء",desc:"سلة تنظيم مسامير",code:"SATA-GRN"},
+{cat:"tools",title:"شريط ستانلي 5م كروم",desc:"شريط قياس كروم",code:"STAN-5M"},
+{cat:"tools",title:"مقص قص ALAMBRO تايواني",desc:"مقص قص معادن ألماني صانع",code:"AMBRO-TW"},
+{cat:"tools",title:"قاطع بلاط BASIC إيطالي 60 سم",desc:"قاطع بلاط احترافي",code:"BASIC-60"},
+{cat:"tools",title:"أسطوانة ثقيلة 45",desc:"أسطوانة ضغط ثقيلة",code:"CYL-45"},
+{cat:"tools",title:"إزميل",desc:"إزميل نجارة/حديد",code:"CHISEL"},
+{cat:"tools",title:"سكّين معجون",desc:"سكّين لدهن المعجون",code:"PUTTY-KNIFE"},
+{cat:"tools",title:"قرص قطع خرساني Dynamic/Tyrolit",desc:"أقراص قطع خرسانية",code:"DC-DISC"},
+{cat:"tools",title:"مجموعة حشوات O-ring 419",desc:"مجموعة حشوات متنوعة",code:"O-RING-419"},
+{cat:"tools",title:"مجموعة مفك أوروبية 104",desc:"مجموعة رؤوس مفك",code:"104-BIT"},
+{cat:"tools",title:"مجموعة مفكات BUAM 1/4 بوصة (46 قطعة)",desc:"مجموعة مفكات صغيرة",code:"BUAM-46"},
+{cat:"tools",title:"مجموعة مفكات BUAM 1/2 بوصة (30 قطعة)",desc:"مجموعة مفكات كبيرة",code:"BUAM-30"},
+{cat:"tools",title:"مجموعة زراعية",desc:"أدوات زراعية متكاملة",code:"AGRI-SSET"},
+{cat:"tools",title:"مجموعة مفاتيح",desc:"مجموعة مفاتيح متعددة",code:"WR-SET"},
+{cat:"tools",title:"مجموعة حداد/مثقاب",desc:"أدوات حدادة وحفر",code:"BLK-DRLL"},
+{cat:"paints",title:"معجون مفصلي UNIGUARD 25 كجم",desc:"معجون إصلاح المفاصل",code:"UG-JP-25"},
+{cat:"paints",title:"رذاذ CRC سيليكون",desc:"رذاذ تشحيم سيليكون",code:"CRC-SIL"},
+{cat:"paints",title:"رذاذ CRC متعدد المركز",desc:"رذاذ متعدد الاستخدامات",code:"CRC-MLT"},
+{cat:"paints",title:"رذاذ RUST-OLEUM",desc:"رذاذ حماية صدأ",code:"RO-SRAY"},
+{cat:"paints",title:"مضاد صدأ أسود 1 لتر",desc:"طلاء مضاد للصدأ",code:"BLK-AR-1L"},
+{cat:"paints",title:"رذاذ واقي أحذية",desc:"حماية الأحذية من الماء",code:"SH-PR"},
+{cat:"paints",title:"طلاء زيتي National",desc:"طلاء زيتي عالي الجودة",code:"NT-OIL"},
+{cat:"paints",title:"Hammer Finish",desc:"طلاء نهائي بتأثير المطرقة",code:"HF-PNT"},
+{cat:"paints",title:"أوراق صقل",desc:"أوراق صقل بأنواع مختلفة",code:"SDNG-SHT"}
 ];
 
-function render(){
-var m=document.getElementById('catalog');
-var groups={};
-PRODUCTS.forEach(function(p){
-if(!groups[p.cat])groups[p.cat]=[];
-groups[p.cat].push(p);
+function renderProducts(items) {
+const grid = document.getElementById("productGrid");
+const noRes = document.getElementById("noResults");
+grid.innerHTML = "";
+if (items.length === 0) {
+noRes.style.display = "block";
+return;
+}
+noRes.style.display = "none";
+items.forEach(p => {
+grid.innerHTML += `
+&lt;div class="product-card" data-cat="${p.cat}"&gt;
+&lt;div class="card-img"&gt;⚙&lt;/div&gt;
+&lt;div class="card-body"&gt;
+&lt;div class="card-cat"&gt;${getCatName(p.cat)}&lt;/div&gt;
+&lt;div class="card-title"&gt;${p.title}&lt;/div&gt;
+&lt;div class="card-desc"&gt;${p.desc} | ${p.code}&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;`;
 });
-var labels={
-pumps:{title:"مضخات ومعدات مياه",icon:"💧"},
-adhesives:{title:"لاصقات وختم",icon:"🧴"},
-tools:{title:"أدوات يدوية وكهربائية",icon:"🔧"},
-paints:{title:"دهانات وطلاء وصيانة",icon:"🎨"}
-};
-var html='';
-var total=PRODUCTS.length;
-Object.keys(groups).forEach(function(cat){
-var prods=groups[cat];
-var lb=labels[cat];
-html+='&lt;section class="cb-sec" data-sec="'+cat+'"&gt;';
-html+='&lt;div class="ch"&gt;&lt;h3&gt;'+lb.title+'&lt;/h3&gt;&lt;span class="cnt"&gt;'+prods.length+' منتج&lt;/span&gt;&lt;/div&gt;';
-html+='&lt;div class="pg"&gt;';
-prods.forEach(function(p){
-html+='&lt;article class="pc" data-cat="'+p.cat+'" data-name="'+p.name+'"&gt;';
-html+='&lt;div class="pi" aria-hidden="true"&gt;'+lb.icon+'&lt;/div&gt;';
-html+='&lt;h3 class="pn"&gt;'+p.name+'&lt;/h3&gt;';
-html+='&lt;p class="pd"&gt;'+p.desc+' — عُمد: المخزون جديد.&lt;/p&gt;';
-html+='&lt;span class="pb b-new"&gt;جديد&lt;/span&gt;';
-html+='&lt;/article&gt;';
-});
-html+='&lt;/div&gt;&lt;/section&gt;';
-});
-var existing=m.querySelectorAll('.cb-sec');
-existing.forEach(function(el){el.parentNode.removeChild(el);});
-m.insertAdjacentHTML('afterbegin',html);
-document.getElementById('productCount').textContent=total+' منتج';
 }
 
-function filterProducts(){
-var q=document.getElementById('searchInput').value.toLowerCase();
-var cards=document.querySelectorAll('.product-card, .pc');
-var secs=document.querySelectorAll('.cb-sec');
-var any=false;
-cards.forEach(function(c){
-var n=c.getAttribute('data-name')||'';
-var d=(c.querySelector('.pd')||{}).textContent||'';
-var match=n.toLowerCase().indexOf(q)>-1||d.toLowerCase().indexOf(q)>-1;
-c.style.display=match?'':'none';
-if(match)any=true;
-});
-secs.forEach(function(s){
-var vis=s.querySelectorAll('.pc:not([style*="display: none"])');
-s.style.display=vis.length?'':'none';
-});
-var nr=document.getElementById('noResults');
-nr.style.display=any?'none':'block';
+function getCatName(c) {
+const names = {pumps:"المضخات وقطع الغيار",adhesives:"اللاصقات والختم",tools:"الأدوات",paints:"الدهانات والطلاء"};
+return names[c] || c;
 }
 
-function filterByCat(cat,btn){
-document.querySelectorAll('.cb').forEach(function(b){b.classList.remove('a');});
-btn.classList.add('a');
-filterProducts();
+function showAll() {
+document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+event.target.classList.add("active");
+renderProducts(products);
+document.getElementById("searchInput").value = "";
 }
 
-document.addEventListener('DOMContentLoaded',function(){render();filterProducts();});
+function filterCat(cat) {
+document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+event.target.classList.add("active");
+renderProducts(products.filter(p => p.cat === cat));
+}
+
+function searchProducts() {
+const q = document.getElementById("searchInput").value.trim().toLowerCase();
+const filtered = products.filter(p =>
+p.title.toLowerCase().includes(q) ||
+p.desc.toLowerCase().includes(q) ||
+p.code.toLowerCase().includes(q) ||
+getCatName(p.cat).toLowerCase().includes(q)
+);
+renderProducts(filtered);
+document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+}
+
+renderProducts(products);
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
